@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judi Guard</title>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:20px;color:#172033}
+main{max-width:600px;margin:auto;background:white;padding:20px;border-radius:15px}
+button{padding:12px;background:#174ea6;color:white;border:0;border-radius:8px}
+#result{white-space:pre-wrap;background:#eee;padding:12px;margin-top:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>JUDI GUARD</h1>
+<p>Pendeteksi teks perjudian dari gambar.</p>
+<input id="file" type="file" accept="image/*">
+<br><br>
+<button onclick="scan()">PERIKSA GAMBAR</button>
+<div id="result">Pilih gambar terlebih dahulu.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+async function scan(){
+ const f=document.getElementById('file').files[0];
+ const r=document.getElementById('result');
+ if(!f){r.textContent='Pilih gambar dahulu';return;}
+ r.textContent='Sedang memeriksa gambar...';
+ try{
+  const o=await Tesseract.recognize(f,'ind+eng');
+  const t=o.data.text||'';
+  const k=['slot','judi online','judol','togel','casino','betting','taruhan','poker','jackpot','maxwin','gacor','rtp','deposit','withdraw','parlay'];
+  const found=k.filter(x=>t.toLowerCase().includes(x));
+  r.textContent=(found.length?'PERLU DIPERIKSA: '+found.join(', '):'Tidak ditemukan kata kunci.')+'\n\nTeks terbaca:\n'+t;
+ }catch(e){r.textContent='Gagal membaca gambar: '+e.message;}
+}
+</script>
+</body>
+</html>
